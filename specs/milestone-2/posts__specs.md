@@ -1,6 +1,6 @@
 # The posts (drafts)
 
-Plan step 10. Drafted by Claude on 2026-10-14 for Pascal's review, from the hints ([milestone-2__findings](milestone-2__findings.md#6-communication), section 6): lead with the problem (the parenthesis), Luhmann second, no Perec (M2-4 = A), trust as a headline, honest about fragility. Pascal publishes them, a few days apart, once Zettelbranch is on the Chrome Web Store. Each text is in a block, ready to copy; `<CWS link>` is replaced by the store's address once it is published.
+Plan step 10. Drafted by Claude on 2026-10-14 for Pascal's review, from the hints ([milestone-2__findings](milestone-2__findings.md#6-communication), section 6): lead with the problem (the parenthesis), Luhmann second, no Perec (M2-4 = A), trust as a headline, honest about fragility. Pascal publishes them, a few days apart, once Zettelbranch is on the Chrome Web Store. Each text is in a block, ready to copy; `<CWS link>` is replaced by the store's address once it is published. Advice gathered on the channels, and the proposals it led to: [posts__findings](posts__findings.md).
 
 ## Order and timing (proposal)
 
@@ -49,6 +49,21 @@ Not made by or affiliated with Anthropic.
 ```
 
 Optional last line, if the subreddit's rules ask how Claude was used (true, and readers like to know): `Built with Claude Code; the design notes are an Obsidian vault in the repo.`
+
+Proposed on 2026-10-15, from advice on this subreddit ([posts__findings](posts__findings.md#rclaudeai-2026-10-15)): readers there are wary of extensions that read conversations, and scroll past what looks like promotion.
+
+- Move the block "Since it reads your conversations, it's built to be audited" up, right after the first paragraph, so it answers the first objection before anyone raises it.
+- A title that asks for feedback rather than announces:
+
+```text
+Free, open-source extension that branches claude.ai chats into a named tree (sky/1, sky/1a, sky/1a1…), so side questions don't derail the main thread. Looking for feedback
+```
+
+- End with a question, before the links:
+
+```markdown
+A question for you: a branch now carries the whole conversation so far. Would you rather it carried a summary (shorter, lighter on usage limits), or both, your choice at each branch?
+```
 
 ## r/Zettelkasten, or the Obsidian forum
 
@@ -163,6 +178,24 @@ Branching needs the extension, so a desktop browser (Firefox or Chrome). But the
 
 ```text
 Yes, the full text up to the message you branch from, each message under a small label. Images, files and artifacts become placeholders. Past about 100,000 characters the preview warns you, since it may fill Claude's context.
+```
+
+**"Doesn't each branch eat into my usage limits?"** (r/ClaudeAI will ask; added 2026-10-15)
+
+```text
+Its first message carries the conversation so far, so it costs what a long message costs. But in a long chat, every new message already makes Claude read the whole conversation again. A branch carries only the conversation up to the point you branch from, and the main thread no longer carries the side question. A "summary only" branch, much shorter, is planned: tell me if you would use it.
+```
+
+**"Why not just ask Claude for a summary and paste it into a new chat?"** (added 2026-10-15)
+
+```text
+You can, and for one side question it works. Zettelbranch does the copying and the naming for you: the new chat gets the conversation itself, not a summary that may drop the detail you wanted; its title carries its address; and the panel shows the tree, so after twenty branches you still know where each one sits and where it came from.
+```
+
+**"Other extensions already fork chats."** (added 2026-10-15)
+
+```text
+True, and some fork with a summary. Forking is the small part here. The point is the addresses and the tree: every branch named by where it sits (sky/1a1 is a branch of sky/1a), visible in claude.ai's sidebar on every device, and able to grow its own branches.
 ```
 
 **"Why the name?"**

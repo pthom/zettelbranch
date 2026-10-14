@@ -1,6 +1,6 @@
 # Obsidian users, and a bridge to their vault
 
-An idea noted on 2026-10-15. Pascal asked Claude, in a claude.ai chat, "Would that interest Obsidian people?", and pasted the answer here; its substance is below, then Claude Code's view. Input for the posts (Milestone 2, step 10) and a Milestone 3 candidate.
+An idea noted on 2026-10-15. Pascal asked Claude, in a claude.ai chat, "Would that interest Obsidian people?", and pasted the answer here; its substance is below, then Claude Code's view. Input for the posts (Milestone 2, step 10; the advice on the other channels is in [posts__findings](milestone-2/posts__findings.md)) and a Milestone 3 candidate.
 
 ## The answer, in short
 
