@@ -29,7 +29,7 @@ Decided during session 1 (2026-10-14), and built into 0.2.0 the same day (tests:
 - **Install:** a fresh Firefox profile grants claude.ai at install; the README's step 3 becomes a note for when the button does not show. No manifest change.
 - **"Gather branches":** Claude found a chat by its title prefix and opened another from its link, with claude.ai's own past-chat tools (Milestone 3).
 
-Not in Milestone 2 (Milestone 3 candidates): where the panel sits on a chat page (open, it covers the right part of claude.ai's message box and its Send button, as since 0.1.0; it could keep clear of it as it does in the new chat), the "gather branches" button (probed here, step 9), a button on each message, the banner, cross-references and backlinks, the shorter transcript modes, the Mozilla Add-ons listing (M2-3 = B), a website.
+Not in Milestone 2 (Milestone 3 candidates): where the panel sits on a chat page (open, it covers the right part of claude.ai's message box and its Send button, as since 0.1.0; it could keep clear of it as it does in the new chat), the "gather branches" button (probed here, step 9), a button on each message, the banner, cross-references and backlinks, the shorter transcript modes, the Mozilla Add-ons listing (M2-3 = B), a website. Gathered for triage, with new ideas, in [milestone-3__findings](../milestone-3/milestone-3__findings.md).
 
 ## Steps
 

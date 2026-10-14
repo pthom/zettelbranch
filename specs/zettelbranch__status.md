@@ -2,7 +2,7 @@
 
 What is open, and the next steps. Updated by Claude at the end of each session. Finished work leaves this file for the [done log](done/README.md).
 
-**Last update:** 2026-10-14, 0.2.2 released and submitted to the Chrome Web Store, in review.
+**Last update:** 2026-10-15: Milestone 3's candidates gathered for triage, advice on the posts noted. Before: 0.2.2 released and submitted to the Chrome Web Store, in review (2026-10-14).
 
 **Repository:** https://github.com/pthom/zettelbranch (public, MIT). Claude pushes only when Pascal asks.
 
@@ -26,10 +26,11 @@ Milestones and their state: [the vault's README](README.md#milestones). Mileston
 1. **Clean up after the sessions:** on claude.ai, delete the test chats of 2026-10-14 (`zbtest/render-2`, `zbtest/gather`, the P12 "Test chat", session 2's `zbtest/1`, `/1a`, `/2`, `/2a`, and the "autumn" chat of the tree-name picture if it is still there) and the older `zbtest/` and `zbtest2/` chats. In the Firefox test profile, turn Zettelbranch back on (it was off since P12): untouched, it should go to 0.2.0 by itself within a day, the test of Firefox's daily check.
 2. **The Chrome Web Store account** ([chrome-web-store__specs](milestone-2/chrome-web-store__specs.md)): name and non-trader set; left: add the contact email and click the link Google sends. Privacy answer: A (`PRIVACY.md`, written).
 3. **The Chrome Web Store review** (submitted 2026-10-14, item `mjbhkldekgmlblpffhocmnooiaioidid`): an in-depth review, since the extension runs on a site; Google writes when it is approved or has questions. Forward its email, or tell Claude when the listing is live.
-4. **Read the posts' drafts** ([posts__specs](milestone-2/posts__specs.md)) and change what does not sound like you.
-5. **Use Zettelbranch for real** and note what bothers you; watch the GitHub issues and Discussions. That feedback guides Milestone 3.
-6. **Optional:** ask a person at Anthropic about automated tests, and about Zettelbranch now that others use it (draft from Claude).
-7. **Pictures** (reminder, as asked on 2026-10-14): the shoot is done; new ones only if the panel changes again before the posts.
+4. **Read the posts' drafts** ([posts__specs](milestone-2/posts__specs.md)) and change what does not sound like you; the proposals of 2026-10-15 are yours to keep or drop.
+5. **Triage Milestone 3's candidates** ([milestone-3__findings](milestone-3/milestone-3__findings.md)): a word on each **Triage:** line. Some can wait for the posts' first replies.
+6. **Use Zettelbranch for real** and note what bothers you; watch the GitHub issues and Discussions. That feedback guides Milestone 3.
+7. **Optional:** ask a person at Anthropic about automated tests, and about Zettelbranch now that others use it (draft from Claude).
+8. **Pictures** (reminder, as asked on 2026-10-14): the shoot is done; new ones only if the panel changes again before the posts.
 
 ## How a release goes (for the next version)
 
@@ -48,15 +49,7 @@ The demo video of 0.2.0 lives in that release's notes (Pascal dragged it there, 
    - once the store has published Zettelbranch: the README's and the manual's Chrome install point to the store (`https://chromewebstore.google.com/detail/mjbhkldekgmlblpffhocmnooiaioidid`, checked once live), `<CWS link>` filled in the posts, and each release goes to the store too;
    - done 2026-10-14: 0.2.1 with the icon (B, Pascal's pick); the store's pictures (`tests/demo/store.html`, `node make-demo.mjs --store`, into `tests/out/store/`); `PRIVACY.md` (privacy answer A, Pascal: "ok"); the posts' drafts with answers for the comments ([posts__specs](milestone-2/posts__specs.md));
    - then the close: the finalized note, the folder to `done/`.
-2. Milestone 3 candidates, from the spec and the sessions:
-   - "gather branches" (Claude can already find and open chats with claude.ai's past-chat tools);
-   - where the panel sits on a chat page (open, it covers the right part of the message box and Send, as since 0.1.0);
-   - the banner in each branch (path, siblings, children, with links);
-   - a "Branch from here" button on each message (M1-2 = C);
-   - cross-references between distant branches (`→ 2b`) and backlinks;
-   - the Mozilla Add-ons listing (M2-3 = B);
-   - a GitHub Pages site, once non-developers can install it, or for an announcement outside GitHub.
-   - a bridge to Obsidian: a tree written into a vault as Markdown notes, one per branch, named by its address, with wikilinks; perhaps a converter of claude.ai's own data export rather than extension code ([obsidian-bridge__findings](obsidian-bridge__findings.md), an idea of 2026-10-15; the Obsidian post can ask whether readers want it).
+2. Milestone 3: its candidates are gathered for Pascal's triage in [milestone-3__findings](milestone-3/milestone-3__findings.md) (the spec's later items, and the ideas from three answers pasted on 2026-10-15: Obsidian, r/ClaudeAI, a review). Once triaged, Claude writes its plan.
 3. `spike/` is kept for now (P1, P9 to P12). Delete it when it is no longer useful (git keeps it).
 
 ## Not checked, for later

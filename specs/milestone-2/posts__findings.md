@@ -23,3 +23,7 @@ Pascal: "and r/claudeai?" The answer, in short:
 - a closing question, full conversation or summary (the spec already plans a "summary only" mode for later: [zettelbranch__specs](../zettelbranch__specs.md));
 - a title that says "looking for feedback";
 - three more answers for the comments: usage limits, "just ask Claude for a summary", "other extensions already fork".
+
+## A review of Zettelbranch (2026-10-15)
+
+Summarized with the Milestone 3 candidates it led to ([milestone-3__findings](../milestone-3/milestone-3__findings.md#the-review-2026-10-15-in-short)). For the posts: the audience it names, "people who do long exploratory research conversations and care about what an extension can access"; and the objections it raises, which readers will raise too: a branch is not a true fork (one big first message), the Zettelkasten name is "more aesthetic than functional" without cross-references, and the sidebar sorts by recency, so a tree is scattered there.
