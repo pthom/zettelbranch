@@ -56,6 +56,7 @@ The demo video of 0.2.0 lives in that release's notes (Pascal dragged it there, 
    - cross-references between distant branches (`→ 2b`) and backlinks;
    - the Mozilla Add-ons listing (M2-3 = B);
    - a GitHub Pages site, once non-developers can install it, or for an announcement outside GitHub.
+   - a bridge to Obsidian: a tree written into a vault as Markdown notes, one per branch, named by its address, with wikilinks; perhaps a converter of claude.ai's own data export rather than extension code ([obsidian-bridge__findings](obsidian-bridge__findings.md), an idea of 2026-10-15; the Obsidian post can ask whether readers want it).
 3. `spike/` is kept for now (P1, P9 to P12). Delete it when it is no longer useful (git keeps it).
 
 ## Not checked, for later

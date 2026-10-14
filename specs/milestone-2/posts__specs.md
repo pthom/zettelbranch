@@ -81,6 +81,12 @@ For Obsidian users: the project's specs are an Obsidian vault in the repo, writt
 Free and open source (MIT), Firefox and Chrome: https://github.com/pthom/zettelbranch . Early version: it relies on claude.ai's undocumented web interface and will break now and then. Not affiliated with Anthropic.
 ```
 
+Optional ending, proposed on 2026-10-15 ([obsidian-bridge__findings](../obsidian-bridge__findings.md)): Obsidian users keep their notes as local files, and will ask how to get the tree into their vault. Asking them may get more replies than the tool itself, and tells whether the export is worth building:
+
+```markdown
+A question for you: would an export to your vault be useful? Each branch as a Markdown note named by its address, with a link back to the chat, wikilinks to its parent and children, and a short summary at the top.
+```
+
 ## Show HN
 
 HN takes plain text (blank lines between paragraphs, no Markdown links), and a title of 80 characters at most.
