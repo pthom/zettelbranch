@@ -24,11 +24,9 @@ Plan step 8 (M2-3 = B: the Chrome Web Store before the posts). The texts to past
 Branch claude.ai conversations into new chats with short addresses (sky/1a), so your chats form a tree you can find your way in.
 ```
 
-**Description** (plain text, as the store shows it):
+**Description** (plain text, as the store shows it; its first line, the About phrase, was dropped on 2026-10-14, since the summary above it now says it):
 
 ```text
-Explore your thoughts and side quests without getting lost.
-
 When we think, we open parentheses: a side question, an alternative, a detail worth chasing. In a long conversation, every parenthesis lands in the same thread, and soon nobody remembers where it was opened. Zettelbranch opens the parenthesis in a new chat instead: branch from any message, and the main thread stays where you left it.
 
 How it works:
