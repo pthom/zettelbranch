@@ -24,7 +24,7 @@ Milestones and their state: [the vault's README](README.md#milestones). Mileston
 ## Waiting on Pascal
 
 1. **Upload 0.2.2 to Mozilla** (chosen after the store submission): on addons.mozilla.org, "Gérer mes soumissions", Zettelbranch, "Envoyer une nouvelle version", "À vous de jouer", the file `tests/out/release-0.2.2/zettelbranch-0.2.2.zip`, source code "Non"; save the signed `.xpi` into `tests/out/release-0.2.2/` (right-click, "Enregistrer la cible du lien sous…"), and tell Claude.
-2. **Watch the teaser** (`tests/out/demo/zettelbranch-teaser.mp4`, 15.1 s, made 2026-10-19 for X and Reddit; [visuals__specs](milestone-2/visuals__specs.md#the-teaser)) and say what to change.
+2. **Watch the teaser** (`tests/out/demo/zettelbranch-teaser.mp4`, 17.2 s, made 2026-10-19 for X and Reddit; [visuals__specs](milestone-2/visuals__specs.md#the-teaser)) and say what to change.
 3. **Read the posts' drafts** ([posts__specs](milestone-2/posts__specs.md)) and change what does not sound like you; the proposals of 2026-10-15 are yours to keep or drop.
 4. **Triage Milestone 3's candidates** ([milestone-3__findings](milestone-3/milestone-3__findings.md)): a word on each **Triage:** line. Some can wait for the posts' first replies.
 5. **The Chrome Web Store account:** the contact email, shown publicly with the extension, if not added and verified yet (the dashboard's settings, then the link Google sends).

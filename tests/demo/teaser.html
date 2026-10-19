@@ -79,7 +79,7 @@ const BEATS = [
   { at: 3.75, caption: 'Each branch is a new chat, named by its address',
     src: FRAMES + '12.png', from: [470, 520, 536], to: [590, 600, 416], zoom: [0.2, 1.4],
     hl: [[0.9, 2.3, 612, 728, 996, 812, 'sky/1a1: a branch of sky/1a', 'below']] },
-  // The three steps, about 2 s each (slowed by 0.3 s on 2026-10-19, to read the caption and the picture).
+  // The three steps: 2 s for the first, about 3 s for the two with two highlights each (2026-10-19).
   { at: 6.05, caption: 'Branch from any message',
     src: FRAMES + '02.png', from: [430, 560, 576], to: [500, 610, 506], zoom: [0, 1.9],
     hl: [[0.3, 1.35, 612, 918, 996, 949, 'where the branch starts', 'below']],
@@ -88,15 +88,17 @@ const BEATS = [
   // was forked from), then the conversation so far, each message under its label (Pascal, 2026-10-19:
   // better than the box full of instructions for Claude).
   { at: 8.05, caption: 'The new chat holds the conversation so far',
-    src: FRAMES + '08.png', from: [200, 10, 700], to: [236, 40, 624], zoom: [0, 2.0],
-    hl: [[0.2, 1.0, 258, 88, 822, 166, 'the header: address, path, where it was forked from'], [1.0, 2.1, 258, 176, 640, 282, 'the conversation so far', 'below']] },
-  { at: 10.15, caption: 'Claude sums up, answers, and suggests a name',
-    src: FRAMES + '09.png', from: [110, 180, 800], to: [120, 240, 700], zoom: [0, 2.0],
-    hl: [[0.2, 1.1, 146, 208, 790, 338, 'a summary of the parent'], [1.1, 2.15, 132, 752, 420, 782, 'a suggested name', 'below']] },
+    src: FRAMES + '08.png', from: [200, 10, 700], to: [236, 40, 624], zoom: [0, 2.6],
+    hl: [[0.25, 1.45, 258, 88, 822, 166, 'the header: address, path, where it was forked from'], [1.45, 2.95, 258, 176, 640, 282, 'the conversation so far', 'below']] },
+  { at: 10.95, caption: 'Claude sums up, answers, and suggests a name',
+    src: FRAMES + '09.png', from: [110, 180, 800], to: [120, 240, 700], zoom: [0, 2.7],
+    hl: [[0.25, 1.5, 146, 208, 790, 338, 'a summary of the parent'], [1.5, 3.05, 132, 752, 420, 782, 'a suggested name', 'below']] },
 ];
-const END = 12.3; // the name card from here
-const DURATION = 15.1; // the name card stays 2.8 s: its lines are read last
-const STILLS = [0, 1.4, 3.2, 5.0, 7.3, 8.6, 9.6, 11.4, 15.0]; // make-demo.mjs --teaser --stills
+// From 8 s on, the shots with two highlights last about 3 s, and the name card 3.2 s (Pascal,
+// 2026-10-19: "a bit fast to be able to read all").
+const END = 14.0; // the name card from here
+const DURATION = 17.2;
+const STILLS = [0, 1.4, 3.2, 5.0, 7.3, 8.9, 10.3, 11.8, 13.4, 17.1]; // make-demo.mjs --teaser --stills
 const XFADE = 0.22;
 const VIEW = { x: 36, y: 206, w: 1008, h: 838 };
 
