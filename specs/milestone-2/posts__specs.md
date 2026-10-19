@@ -19,7 +19,7 @@ Before each post: read the channel's rules for project posts (flair, self-promot
 I made a free browser extension that branches claude.ai chats into a tree (sky/1, sky/1a, sky/1a1…) so side questions don't derail the main thread
 ```
 
-**Media:** the teaser (upload `tests/out/demo/zettelbranch-teaser.mp4`, 14.2 s, square, made 2026-10-19: [visuals__specs](visuals__specs.md#the-teaser)); the full demo is one click away in the README. Or the tree and sidebar pictures.
+**Media:** the teaser (upload `tests/out/demo/zettelbranch-teaser.mp4`, 15.1 s, square, made 2026-10-19: [visuals__specs](visuals__specs.md#the-teaser)); the full demo is one click away in the README. Or the tree and sidebar pictures.
 
 **Text:**
 
