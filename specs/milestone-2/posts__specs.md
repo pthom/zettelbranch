@@ -19,7 +19,7 @@ Before each post: read the channel's rules for project posts (flair, self-promot
 I made a free browser extension that branches claude.ai chats into a tree (sky/1, sky/1a, sky/1a1…) so side questions don't derail the main thread
 ```
 
-**Media:** the demo video (upload `zettelbranch-demo.mp4`, Reddit plays it), or the tree and sidebar pictures.
+**Media:** the teaser (upload `tests/out/demo/zettelbranch-teaser.mp4`, 14.2 s, square, made 2026-10-19: [visuals__specs](visuals__specs.md#the-teaser)); the full demo is one click away in the README. Or the tree and sidebar pictures.
 
 **Text:**
 
@@ -135,6 +135,8 @@ It relies on claude.ai's undocumented web interface, so it will break when claud
 ```
 
 ## X (optional)
+
+**Media:** the teaser, `tests/out/demo/zettelbranch-teaser.mp4` (X plays it muted in the feed, and its first frame, claude.ai's sidebar with the `sky/` chats, is the preview).
 
 ```text
 Zettelbranch: branch any claude.ai conversation into a new chat that knows everything said so far. Your chats become a tree (sky/1, sky/1a, sky/1a1), right in claude.ai's sidebar.

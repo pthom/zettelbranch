@@ -1,0 +1,195 @@
+<!doctype html>
+<!-- The teaser: about 12 seconds for social feeds (X, Reddit), square, the result first (the tree in
+     claude.ai's sidebar and in the panel), then one branch in three quick steps, then the name card.
+     Pascal's screenshots of claude.ai (tests/out/demo/frames and tests/out/shoot, not committed),
+     zoomed in so that they read on a phone. make-demo.mjs --teaser calls render(t) for each frame and
+     takes a screenshot. Offline: nothing is fetched. -->
+<html><head><meta charset="utf-8"><title>Zettelbranch teaser</title>
+<style>
+  :root { --ink: #2b2118; --muted: #6b5a4a; --accent: #9a5434; --soft: rgba(201, 100, 66, 0.10); --glow: #d97757; }
+  html, body { margin: 0; width: 1080px; height: 1080px; overflow: hidden; }
+  body { background: linear-gradient(160deg, #f6f1e7 0%, #ece2d0 100%); font-family: system-ui, -apple-system, "Helvetica Neue", sans-serif; color: var(--ink); position: relative; }
+
+  /* The caption band: the icon, then the beat's caption */
+  .cap { position: absolute; left: 44px; right: 44px; top: 0; height: 206px; display: flex; align-items: center; gap: 26px; }
+  .cap .icon { flex: none; width: 66px; height: 66px; border-radius: 12px; box-shadow: 0 4px 12px rgba(60, 40, 20, 0.25); }
+  .cap .text { font-size: 47px; font-weight: 650; line-height: 1.16; letter-spacing: -0.015em; text-wrap: balance; }
+
+  /* The view: a screenshot of claude.ai, zoomed */
+  .view { isolation: isolate; position: absolute; left: 36px; top: 206px; width: 1008px; height: 838px; border-radius: 18px; overflow: hidden; background: #fcfcfb; box-shadow: 0 18px 50px rgba(60, 40, 20, 0.22), 0 2px 6px rgba(60, 40, 20, 0.12); border: 1px solid rgba(60, 40, 20, 0.12); }
+  .layer { position: absolute; inset: 0; opacity: 0; background: #fcfcfb; }
+  .layer .inner { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .layer .inner img { display: block; }
+  .layer .inner .cover { position: absolute; }
+
+  /* Highlights, cursor, click ripples (in the page's pixels) */
+  .hl { position: absolute; border: 3.5px solid var(--glow); background: var(--soft); border-radius: 14px; opacity: 0; box-shadow: 0 0 0 6px rgba(217, 119, 87, 0.18); }
+  .hl .lab { position: absolute; left: -3px; top: -46px; white-space: nowrap; background: var(--glow); color: #fff; font: 650 24px/1 system-ui; padding: 9px 14px; border-radius: 10px; }
+  .hl.below .lab { top: auto; bottom: -46px; }
+  .ripple { position: absolute; border-radius: 50%; border: 3.5px solid var(--glow); opacity: 0; }
+  .cursor { position: absolute; width: 39px; height: 51px; opacity: 0; transform-origin: 4px 4px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35)); }
+
+  /* The name card, at the end */
+  .card { position: absolute; inset: 0; background: linear-gradient(160deg, #f6f1e7 0%, #ece2d0 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; opacity: 0; }
+  .card .name { display: flex; align-items: center; gap: 26px; }
+  .card .name img { width: 104px; height: 104px; border-radius: 18px; box-shadow: 0 8px 22px rgba(60, 40, 20, 0.28); }
+  .card h1 { margin: 0; font: 400 92px/1 Georgia, "Times New Roman", serif; letter-spacing: -0.01em; }
+  .card .sub { font-size: 34px; color: var(--muted); text-align: center; line-height: 1.3; }
+  .card .tree { margin-top: 8px; background: #fffdf8; border: 1px solid rgba(60, 40, 20, 0.12); border-radius: 18px; padding: 26px 36px; font: 26px/1.75 Menlo, Monaco, monospace; box-shadow: 0 12px 34px rgba(60, 40, 20, 0.14); white-space: pre; }
+  .card .tree b { color: var(--accent); font-weight: 600; }
+  .card .tree i { color: #b9a894; font-style: normal; }
+  .card .private { margin-top: 10px; font-size: 32px; font-weight: 650; color: var(--ink); }
+  .card .free { margin-top: -6px; font-size: 30px; color: var(--muted); }
+  .card .gh { font-size: 32px; color: var(--accent); font-weight: 650; }
+</style></head>
+<body>
+  <div class="cap" id="cap"><img class="icon" src="icon-small.svg" alt=""><div class="text" id="captext"></div></div>
+  <div class="view" id="view"></div>
+  <div id="fx"></div>
+  <svg class="cursor" id="cursor" viewBox="0 0 26 34"><path d="M3 3 L3 27 L9.2 21.2 L13.4 30.6 L17.3 28.9 L13.2 19.7 L21.4 19.7 Z" fill="#1d1d1f" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  <div class="card" id="card">
+    <div class="name"><img src="icon-small.svg" alt=""><h1>Zettelbranch</h1></div>
+    <div class="sub">Branch your claude.ai conversations<br>into a tree you can find your way in</div>
+    <div class="tree"><b>sky/1</b>     · Why the sky is blue
+<i>├─ </i><b>sky/1a</b>  · Why sunsets are red
+<i>│  └─ </i><b>sky/1a1</b> · The green flash
+<i>└─ </i><b>sky/1b</b>  · The sky on Mars</div>
+    <div class="private">Private: your chats go nowhere but claude.ai</div>
+    <div class="free">Free and open source · Firefox and Chrome</div>
+    <div class="gh">github.com/pthom/zettelbranch</div>
+  </div>
+
+<script>
+// ---- the beats. Times in seconds. A crop is [x, y, width] in the screenshot's own pixels; its height
+// follows from the view (1008 x 838). Each beat moves from one crop to the other between zoom[0] and
+// zoom[1] (seconds after its start). Highlights: [start, end, x1, y1, x2, y2, label, 'below'], in the
+// screenshot's pixels, times after the beat's start. Cursor: [time, x, y]; clicks: times. Captions:
+// [time, text], each from its time after the beat's start.
+// frames/NN.png: the demo's screenshots, 1006 x 1027 (the page, sidebar closed, greeting covered).
+// B-raw/226.png: the window with the sidebar open, sky/1a1 just named (2000 x 1293); the chats below
+// the sky/ ones and the account row are covered with the sidebar's colour, as in the store's picture.
+const FRAMES = '../out/demo/frames/';
+const BEATS = [
+  // The tree in the sidebar, then why it matters: the chats are claude.ai's own, nothing is locked in
+  // the extension (Pascal, 2026-10-19).
+  { at: 0, captions: [[0, 'Your claude.ai chats, branched into a tree'], [1.75, 'Ordinary claude.ai chats: usable without the extension, on any device']],
+    src: '../out/shoot/B-raw/226.png', from: [26, 138, 640], to: [26, 318, 440], zoom: [0.5, 2.0],
+    cover: [[24, 562, 279, 700, '#fbfaf9']],
+    hl: [[1.2, 3.75, 32, 432, 298, 562, 'the tree, in claude.ai’s own sidebar', 'below']] },
+  { at: 3.75, caption: 'Each branch is a new chat, named by its address',
+    src: FRAMES + '12.png', from: [470, 520, 536], to: [590, 600, 416], zoom: [0.2, 1.4],
+    hl: [[0.9, 2.3, 612, 728, 996, 812, 'sky/1a1: a branch of sky/1a', 'below']] },
+  { at: 6.05, caption: 'Branch from any message',
+    src: FRAMES + '02.png', from: [430, 560, 576], to: [500, 610, 506], zoom: [0, 1.6],
+    hl: [[0.25, 1.15, 612, 918, 996, 949, 'where the branch starts', 'below']],
+    cursor: [[0, 820, 860], [0.3, 820, 860], [0.6, 820, 934], [1.0, 820, 934], [1.35, 645, 996], [9, 645, 996]], clicks: [0.75, 1.45] },
+  { at: 7.75, caption: 'The new chat holds the conversation so far',
+    src: FRAMES + '07.png', from: [160, 380, 860], to: [170, 420, 800], zoom: [0, 1.7],
+    hl: [[0.25, 1.25, 192, 750, 520, 778, 'your question', 'below']],
+    cursor: [[0, 520, 840], [0.9, 520, 840], [1.3, 779, 795], [9, 779, 795]], clicks: [1.45] },
+  { at: 9.55, caption: 'Claude sums up, answers, and suggests a name',
+    src: FRAMES + '09.png', from: [110, 180, 800], to: [120, 240, 700], zoom: [0, 1.8],
+    hl: [[0.2, 0.95, 146, 208, 790, 338, 'a summary of the parent'], [0.95, 1.85, 132, 752, 420, 782, 'a suggested name', 'below']] },
+];
+const END = 11.4; // the name card from here
+const DURATION = 14.2; // the name card stays 2.8 s: its lines are read last
+const STILLS = [0, 1.4, 3.2, 5.0, 7.0, 8.9, 10.7, 14.1]; // make-demo.mjs --teaser --stills
+const XFADE = 0.22;
+const VIEW = { x: 36, y: 206, w: 1008, h: 838 };
+
+// ---- helpers
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const fadeIn = (t, a, d = 0.25) => clamp((t - a) / d);
+const window01 = (t, a, b, d = 0.25) => Math.min(fadeIn(t, a, d), clamp((b - t) / d));
+const endOf = (i) => (i + 1 < BEATS.length ? BEATS[i + 1].at : END);
+function el(tag, cls, parent) { const e = document.createElement(tag); if (cls) e.className = cls; if (parent) parent.append(e); return e; }
+
+// ---- elements
+const view = document.getElementById('view');
+const fx = document.getElementById('fx');
+for (const b of BEATS) {
+  b.layer = el('div', 'layer', view);
+  b.inner = el('div', 'inner', b.layer);
+  b.img = el('img', '', b.inner);
+  b.img.src = b.src;
+  for (const [x, y, w, h, colour] of b.cover || []) Object.assign(el('div', 'cover', b.inner).style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', background: colour });
+  b.hls = (b.hl || []).map(([, , , , , , label, where]) => {
+    const d = el('div', 'hl' + (where === 'below' ? ' below' : ''), fx);
+    if (label) el('div', 'lab', d).textContent = label;
+    return d;
+  });
+  b.ripples = (b.clicks || []).map(() => el('div', 'ripple', fx));
+}
+const cursor = document.getElementById('cursor');
+const card = document.getElementById('card');
+const cap = document.getElementById('cap');
+const captext = document.getElementById('captext');
+
+// The crop of beat b at time t (seconds after its start): [x, y, scale].
+function cropAt(b, s) {
+  const p = ease(clamp((s - b.zoom[0]) / (b.zoom[1] - b.zoom[0])));
+  const [x, y, w] = b.from.map((v, i) => v + (b.to[i] - v) * p);
+  return [x, y, VIEW.w / w];
+}
+function cursorAt(path, s) {
+  for (let i = 0; i < path.length - 1; i++) {
+    const [t0, x0, y0] = path[i], [t1, x1, y1] = path[i + 1];
+    if (s <= t1) { const p = s <= t0 ? 0 : ease((s - t0) / (t1 - t0)); return [x0 + (x1 - x0) * p, y0 + (y1 - y0) * p]; }
+  }
+  return path[path.length - 1].slice(1);
+}
+
+function render(t) {
+  let cur = 0;
+  BEATS.forEach((b, i) => { if (t >= b.at) cur = i; });
+  cursor.style.opacity = 0;
+  BEATS.forEach((b, i) => {
+    const a = b.at, e = endOf(i), s = t - a;
+    // the next beat fades in over this one, which stays until it is covered
+    const shown = t >= a && t < e + XFADE;
+    b.layer.style.opacity = shown ? (i === 0 ? 1 : fadeIn(t, a, XFADE)) : 0;
+    b.layer.style.zIndex = i;
+    const [cx, cy, k] = cropAt(b, s);
+    b.inner.style.transform = `scale(${k}) translate(${-cx}px, ${-cy}px)`;
+    const px = (x) => VIEW.x + (x - cx) * k, py = (y) => VIEW.y + (y - cy) * k;
+    (b.hl || []).forEach(([h0, h1, x1, y1, x2, y2], j) => {
+      const d = b.hls[j], o = i === cur ? window01(s, h0, h1) : 0;
+      Object.assign(d.style, { left: px(x1) - 8 + 'px', top: py(y1) - 7 + 'px', width: (x2 - x1) * k + 16 + 'px', height: (y2 - y1) * k + 14 + 'px', opacity: o, transform: `scale(${1.03 - 0.03 * fadeIn(s, h0)})` });
+    });
+    if (i !== cur) { b.ripples.forEach((r) => (r.style.opacity = 0)); return; }
+    if (b.cursor) {
+      const [x, y] = cursorAt(b.cursor, s);
+      let press = 1;
+      (b.clicks || []).forEach((ct, j) => {
+        const q = (s - ct) / 0.5, r = b.ripples[j];
+        if (q >= 0 && q <= 1) {
+          const rad = 9 + 38 * ease(q);
+          Object.assign(r.style, { left: px(x) - rad + 'px', top: py(y) - rad + 'px', width: 2 * rad + 'px', height: 2 * rad + 'px', opacity: 0.85 * (1 - q) });
+        } else r.style.opacity = 0;
+        if (Math.abs(s - ct) < 0.12) press = Math.min(press, 0.82 + 0.18 * (Math.abs(s - ct) / 0.12));
+      });
+      cursor.style.left = px(x) - 4 + 'px';
+      cursor.style.top = py(y) - 4 + 'px';
+      cursor.style.opacity = window01(s, 0, endOf(i) - a, 0.15);
+      cursor.style.transform = `scale(${press})`;
+    }
+  });
+  // the current caption, sliding in
+  const b = BEATS[cur], caps = b.captions || [[0, b.caption]];
+  let c = caps[0];
+  for (const x of caps) if (t - b.at >= x[0]) c = x;
+  const s = t - b.at - c[0], first = cur === 0 && c === caps[0];
+  captext.textContent = c[1];
+  captext.style.opacity = first ? 1 : fadeIn(s, 0, 0.2);
+  captext.style.transform = `translateY(${first ? 0 : (1 - fadeIn(s, 0, 0.2)) * 10}px)`;
+  card.style.opacity = fadeIn(t, END, XFADE + 0.1);
+}
+
+window.ready = false;
+Promise.all([...document.images].map((im) => im.decode())).then(() => {
+  render(0);
+  window.ready = true;
+});
+</script>
+</body></html>

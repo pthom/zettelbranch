@@ -5,6 +5,9 @@
 //   node make-demo.mjs         ->  ../docs/images/demo.gif (12 frames a second)
 //   node make-demo.mjs --mp4   ->  out/demo/zettelbranch-demo.mp4 (30 frames a second, H.264, for
 //                                  social media; not committed)
+//   node make-demo.mjs --teaser ->  out/demo/zettelbranch-teaser.mp4 (about 12 s, 1080 x 1080, 30
+//                                  frames a second), for social feeds, from demo/teaser.html (not
+//                                  committed); --teaser --stills: a few frames side by side, to review
 //   node make-demo.mjs --social ->  out/demo/social-preview.png (the repository's link preview)
 //   node make-demo.mjs --store  ->  out/store/screenshot-1.png ... screenshot-5.png (1280 x 800) and
 //                                  tile-440x280.png, the Chrome Web Store listing pictures, and
@@ -17,7 +20,8 @@ import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
 
 const DIR = path.dirname(new URL(import.meta.url).pathname);
-const MP4 = process.argv.includes('--mp4');
+const TEASER = process.argv.includes('--teaser');
+const MP4 = TEASER || process.argv.includes('--mp4');
 // --social: the repository's link-preview image (1280 x 640), from demo/social.html.
 if (process.argv.includes('--social')) {
   const out = path.join(DIR, 'out', 'demo', 'social-preview.png');
@@ -84,19 +88,36 @@ if (process.argv.includes('--store')) {
   process.exit(0);
 }
 const FPS = MP4 ? 30 : 12;
-const OUT = path.join(DIR, 'out', 'demo', MP4 ? 'render-mp4' : 'render');
+const OUT = path.join(DIR, 'out', 'demo', TEASER ? 'render-teaser' : MP4 ? 'render-mp4' : 'render');
 const GIF = path.join(DIR, '..', 'docs', 'images', 'demo.gif');
-const VIDEO = path.join(DIR, 'out', 'demo', 'zettelbranch-demo.mp4');
+const VIDEO = path.join(DIR, 'out', 'demo', TEASER ? 'zettelbranch-teaser.mp4' : 'zettelbranch-demo.mp4');
+const SCENE = path.join(DIR, 'demo', TEASER ? 'teaser.html' : 'scene.html');
+const SIZE = TEASER ? { width: 1080, height: 1080 } : { width: 880, height: 800 };
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
 const browser = await chromium.launch({ channel: 'chromium', headless: true });
-const page = await browser.newPage({ viewport: { width: 880, height: 800 }, deviceScaleFactor: 1 });
+const page = await browser.newPage({ viewport: SIZE, deviceScaleFactor: 1 });
 // Local files only.
 await page.route('**/*', (r) => (r.request().url().startsWith('file:') ? r.continue() : r.abort()));
-await page.goto('file://' + path.join(DIR, 'demo', 'scene.html'));
+await page.goto('file://' + SCENE);
 await page.waitForFunction(() => window.ready === true);
+// --stills: the teaser at a few moments, side by side at half size, to review it without the video.
+if (TEASER && process.argv.includes('--stills')) {
+  const times = await page.evaluate(() => STILLS);
+  const files = [];
+  for (const t of times) {
+    await page.evaluate((x) => render(x), t);
+    files.push(path.join(OUT, `still-${t}.png`));
+    await page.screenshot({ path: files.at(-1) });
+  }
+  await browser.close();
+  const sheet = path.join(DIR, 'out', 'demo', 'teaser-stills.png');
+  execFileSync('magick', [...files, '-resize', '50%', '-background', '#888', '-splice', '6x0', '+append', sheet]);
+  console.log(`-> ${path.relative(process.cwd(), sheet)}`);
+  process.exit(0);
+}
 const duration = await page.evaluate(() => DURATION);
 const n = Math.round(duration * FPS);
 for (let i = 0; i < n; i++) {
